@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyzoocomfort"
+version = "0.2.0"
+description = "Classificazione di raster WBGT orari in livelli di rischio da stress termico per cane, gatto, cavallo, bovino e ovino"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Alfonso Crisci", email = "alfonso.crisci@cnr.it" }
+]
+dependencies = [
+    "numpy>=1.23",
+    "xarray>=2023.1.0",
+]
+
+[project.optional-dependencies]
+io = ["netCDF4", "cfgrib"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

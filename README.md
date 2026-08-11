@@ -65,3 +65,14 @@ r_durata_cane = max_consecutive_risk(r_class_cane, level=3)
 - `process_animal_risk(wbgt, species, critical_level, outdir)` — wrapper end-to-end
 
 # IBE CNR 
+
+## Licenza
+
+Quest'opera è distribuita con licenza **Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)**.
+
+© 2026 Alfonso Crisci, Marco Morabito.
+
+Se utilizzi, modifichi o distribuisci questo codice o i relativi dati, sei tenuto a citare gli autori originali e a includere un collegamento alla licenza ufficiale.
+
+*   Visualizza il [Riassunto della Licenza](https://creativecommons.org/licenses/by/4.0/deed.it)
+*   Leggi il [Testo Legale Completo](https://creativecommons.org)

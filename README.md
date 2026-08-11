@@ -10,9 +10,8 @@ soglie, stesse fonti, stessa logica.
 ## Installazione
 
 ```bash
+pip install git+https://github.com/alfcrisci/pyzoocomfort.git
 pip install -e .              # installazione in modalita' editabile
-pip install -e ".[io]"        # + netCDF4/cfgrib per leggere GRIB2/NetCDF
-pip install -e ".[dev]"       # + pytest per i test
 ```
 
 ## Attendibilita' delle soglie

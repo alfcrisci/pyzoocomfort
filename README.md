@@ -4,14 +4,15 @@ Pacchetto Python per la classificazione di raster WBGT (Wet Bulb Globe
 Temperature) orari in livelli di rischio da stress termico per **cane**,
 **gatto**, **cavallo**, **bovino** e **ovino**, con metriche derivate (ore
 a rischio per pixel, durata massima di episodi consecutivi). Basato su
-`xarray`, e' il gemello Python del pacchetto R `animalWBGT`: stesse
+`xarray`, e' il gemello Python del pacchetto R `zoocomfort`: stesse
 soglie, stesse fonti, stessa logica.
 
 ## Installazione
 
 ```bash
-pip install git+https://github.com/alfcrisci/pyzoocomfort.git
 pip install -e .              # installazione in modalita' editabile
+pip install -e ".[io]"        # + netCDF4/cfgrib per leggere GRIB2/NetCDF
+pip install -e ".[dev]"       # + pytest per i test
 ```
 
 ## Attendibilita' delle soglie
@@ -23,6 +24,8 @@ pip install -e .              # installazione in modalita' editabile
 | Ovino    | Song et al. (2022), Front Vet Sci                 | Studio specifico, THI convertito     |
 | Gatto    | Nunez Favre et al. (2022), Theriogenology         | Studio specifico, THI convertito     |
 | Cane     | Adattato da policy operative K9                   | Prudenziale, punto critico confermato (Burgio et al. 2024) |
+| Broiler  | Studio in camera climatica, THI 67-84 (2024)      | Estremi documentati, banda intermedia interpolata |
+| Ovaiola  | Soglia calo produzione uova, THI=74 (PMC9897533)  | Un solo punto di rottura documentato, resto estrapolato |
 
 Per bovino, ovino, gatto e cane le soglie originali sono in THI
 (temperatura + umidita') e sono state convertite in WBGT equivalente:

@@ -1,18 +1,14 @@
 # pyzoocomfort
 
-Pacchetto Python per la classificazione di raster WBGT (Wet Bulb Globe
+Pacchetto Python IBE CNR per le previsioni/monitoraggio animale basato su WBGT (Wet Bulb Globe
 Temperature) orari in livelli di rischio da stress termico per **cane**,
-**gatto**, **cavallo**, **bovino** e **ovino**, con metriche derivate (ore
-a rischio per pixel, durata massima di episodi consecutivi). Basato su
-`xarray`, e' il gemello Python del pacchetto R `zoocomfort`: stesse
-soglie, stesse fonti, stessa logica.
+**gatto**, **cavallo**, **bovino** e **ovino**,**Broiler** e **Galline Ovaiole**  con metriche derivate (ore
+a rischio , durata massima di episodi consecutivi). 
 
 ## Installazione
 
 ```bash
-pip install -e .              # installazione in modalita' editabile
-pip install -e ".[io]"        # + netCDF4/cfgrib per leggere GRIB2/NetCDF
-pip install -e ".[dev]"       # + pytest per i test
+pip install git+https://github.com/alfcrisci/pyzoocomfort.git    # installazione in modalita' editabile
 ```
 
 ## Attendibilita' delle soglie
@@ -68,20 +64,4 @@ r_durata_cane = max_consecutive_risk(r_class_cane, level=3)
 - `risk_summary(r_class, species)` — riepilogo percentuale per livello
 - `process_animal_risk(wbgt, species, critical_level, outdir)` — wrapper end-to-end
 
-## Sviluppo
-
-```bash
-pytest tests/
-```
-
-## Corrispondenza con il pacchetto R
-
-| R                        | Python                     |
-|---------------------------|----------------------------|
-| `thresholds_wbgt()`       | `thresholds_wbgt()`        |
-| `classify_wbgt()`         | `classify_wbgt()`          |
-| `hours_at_risk()`         | `hours_at_risk()`          |
-| `max_consecutive_risk()`  | `max_consecutive_risk()`   |
-| `risk_summary()`          | `risk_summary()`           |
-| `process_animal_risk()`   | `process_animal_risk()`    |
-| `terra::SpatRaster`       | `xarray.DataArray`         |
+# IBE CNR 

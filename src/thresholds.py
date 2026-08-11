@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import List
 
-SPECIES = ("horse", "dog", "cat", "cattle", "sheep")
+SPECIES = ("horse", "dog", "cat", "cattle", "sheep", "broiler", "layer")
 
 
 @dataclass(frozen=True)
@@ -78,12 +78,50 @@ _CAT = [
     Band(26, float("inf"), 4, "stress severo"),
 ]
 
+# ----------------------------------------------------------------------
+# BROILER (pollo da carne) - THI in condizioni controllate: termoneutro a
+# THI=67 (21C/60%RH), stress severo testato a THI=84 (33C/60%RH), con
+# calo del 30% dell'ingestione e del 51% dell'incremento ponderale.
+# Fonte: studio su broiler in camera climatica, THI 67-84 (ScienceDirect
+# 2024, "Effects of heat stress on growth performance, physiological
+# responses, and carcass traits in broilers"). Soglie THI convertite in
+# WBGT equivalente assumendo RH di riferimento 60%. La banda intermedia
+# (stress lieve) e' interpolata tra i due estremi documentati, non
+# misurata direttamente.
+# ----------------------------------------------------------------------
+_BROILER = [
+    Band(float("-inf"), 17, 1, "comfort (termoneutro)"),
+    Band(17, 23, 2, "stress lieve (interpolato)"),
+    Band(23, 29, 3, "stress moderato-severo"),
+    Band(29, float("inf"), 4, "stress estremo (oltre range sperimentale)"),
+]
+
+# ----------------------------------------------------------------------
+# LAYER (gallina ovaiola) - soglia di calo della produzione di uova a
+# THI=74, identificata come punto di rottura statistico in uno studio su
+# galline native thailandesi Pradu Hang dum (THI medio annuo osservato
+# 76.6, massimo 82). Fonte: "The genetic impact of heat stress on the egg
+# production of Thai native chickens" (PMC9897533). Le ovaiole mostrano
+# stress a THI piu' bassi dei broiler per il minore metabolismo (Swennen
+# et al. 2007; Purswell et al. 2012). Soglie THI convertite in WBGT
+# equivalente assumendo RH di riferimento 60%. Solo la prima soglia (74)
+# e' un punto di rottura statisticamente identificato; la banda "severo"
+# e' estrapolata oltre i valori tipici osservati nello studio.
+# ----------------------------------------------------------------------
+_LAYER = [
+    Band(float("-inf"), 22, 1, "nessun effetto significativo"),
+    Band(22, 26, 2, "stress moderato (calo produzione uova)"),
+    Band(26, float("inf"), 3, "stress severo (estrapolato)"),
+]
+
 _TABLES = {
     "horse": _HORSE,
     "cattle": _CATTLE,
     "sheep": _SHEEP,
     "dog": _DOG,
     "cat": _CAT,
+    "broiler": _BROILER,
+    "layer": _LAYER,
 }
 
 
@@ -116,6 +154,12 @@ def thresholds_wbgt(species: str) -> List[Band]:
       originale misura qualita' seminale, non benessere generale.
     - dog: approssimazione prudenziale non ufficiale (policy K9); punto
       di rottura THI confermato in letteratura (Burgio et al. 2024).
+    - broiler: studio in camera climatica (ScienceDirect 2024), THI
+      67 (termoneutro) - 84 (stress severo testato, -30% ingestione,
+      -51% incremento ponderale). Banda intermedia interpolata.
+    - layer: soglia di calo produzione uova a THI=74 (studio su galline
+      native thailandesi, PMC9897533); banda "severo" estrapolata oltre
+      i valori tipici osservati nello studio (THI medio 76.6, max 82).
     """
     if species not in _TABLES:
         raise ValueError(

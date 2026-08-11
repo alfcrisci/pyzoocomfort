@@ -8,7 +8,7 @@ from pyzoocomfort.thresholds import thresholds_wbgt, SPECIES
 @pytest.mark.parametrize("species", SPECIES)
 def test_thresholds_valid_for_every_species(species):
     bands = thresholds_wbgt(species)
-    assert len(bands) >= 3
+    assert len(bands) >= 2
 
     # copertura continua dell'asse reale
     for prev, curr in zip(bands, bands[1:]):

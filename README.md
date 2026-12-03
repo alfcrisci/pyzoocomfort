@@ -1,4 +1,4 @@
-# pyzoocomfort
+# pyzoocomfort <img src="docs/logo.png" align="right" height="139" alt="pyzoocomfort logo" />
 
 Pacchetto Python IBE CNR per le previsioni/monitoraggio animale basato su WBGT (Wet Bulb Globe
 Temperature) orari in livelli di rischio da stress termico per **cane**,

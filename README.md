@@ -1,5 +1,7 @@
 # pyzoocomfort <img src="docs/logo.png" align="right" height="139" alt="pyzoocomfort logo" />
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21886543.svg)](https://doi.org/10.5281/zenodo.21886543)
+
 Pacchetto Python IBE CNR per le previsioni/monitoraggio animale basato su WBGT (Wet Bulb Globe
 Temperature) orari in livelli di rischio da stress termico per **cane**,
 **gatto**, **cavallo**, **bovino** e **ovino**,**Broiler** e **Galline Ovaiole**  con metriche derivate (ore
